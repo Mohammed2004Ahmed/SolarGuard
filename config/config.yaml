@@ -1,0 +1,242 @@
+# SolarGuard configuration. All tunable numbers live here, never in code (spec §1 rule 7, §4.3).
+
+# Data source switch (spec §5.7, D13).
+#   demo -> the central Demo Dataset (backend/app/demo/demo_dataset.json), flagged is_demo.
+#   real -> the prepared real energy dataset, replayed as a simulated live feed (Session 7, spec §5.2.3).
+#           Needs Data/Prepared/... and models/energy_baseline.json: python -m app.energy_data.prepare
+data_source: real
+
+# Image classifier behind the ImageClassifier interface (spec §5.5, §5.7).
+#   filename -> Phase 1 classification from the file name with the fixed Demo Dataset confidence.
+#   model    -> Session 11: the trained MobileNetV2 model (paths.image_model, a TFLite file). It classifies the
+#               photo's content (not its file name) and returns the class probability as confidence.
+#               Retrain: python ml/images/train_image_model.py
+image_classifier: model
+
+timezone: Asia/Amman
+
+panel_watts: 550
+panel_count:
+  min: 5
+  max: 100
+  default: 16
+
+default_location: "Amman, Jordan"
+locations:
+  - "Amman, Jordan"
+  - "Irbid, Jordan"
+  - "Zarqa, Jordan"
+  - "Balqa, Jordan"
+  - "Madaba, Jordan"
+  - "Karak, Jordan"
+  - "Tafilah, Jordan"
+  - "Ma'an, Jordan"
+  - "Aqaba, Jordan"
+  - "Jerash, Jordan"
+  - "Ajloun, Jordan"
+  - "Mafraq, Jordan"
+
+default_tariff_type: Subsidized
+tariffs_jod_per_kwh:
+  Subsidized: 0.072       # TODO(verify): placeholder, verify against the EMRC tariff table or a real bill (D3)
+  Non-Subsidized: 0.164   # TODO(verify): placeholder, verify against the EMRC tariff table or a real bill (D3)
+
+drop_thresholds_pct:
+  low: 10
+  medium: 25
+  high: 40
+min_expected_kwh_per_kwp_for_evaluation: 0.1
+
+replay:
+  backfill_days: 400
+  # Seasonal alignment for Jordan (Session 7 decision, 2026-12-09): the source plant is in the southern
+  # hemisphere, so each date uses the source day 6 months later (Dec -> Jun, Jan -> Jul, Feb -> Aug) and
+  # Jordan's winter shows winter production. 0 = the spec's original same-month-and-day rule.
+  season_shift_months: 6
+  tick_seconds: 60
+  alert_backfill_days: 7
+
+# Expected energy (Session 10). method: model = the trained prediction model (paths.energy_model; retrain with
+# `backend/.venv/Scripts/python ml/energy/train_energy_model.py`); baseline = the interim irradiance baseline of
+# Session 7 (paths.energy_baseline). After changing the method or retraining, recalculate the stored expected values
+# with `python -m app.energy_data.recompute` (it backs up the database first; see README).
+expected_energy:
+  method: model
+  # Session 10b. Sun-position inputs use the coordinates of the site where the replayed measurements were taken
+  # (the data's own physics; never shown on screen). The clock of the data is the site's local time (UTC+9:30,
+  # checked against solar noon, docs/DATA_REPORT.md section 5). A future live feed from Jordan would use Amman.
+  site: {latitude: -25.24, longitude: 130.99, utc_offset_hours: 9.5}
+  # Amman: used ONLY for the Jordan winter coverage analysis of the training report, never as a model input.
+  jordan_coverage_site: {latitude: 31.95, longitude: 35.93, utc_offset_hours: 3}
+  panel_temp_coefficient_c_per_wm2: 0.031  # panel = air + k x irradiance; k = (NOCT 45 - 20) / 800 (published value)
+  training:
+    random_state: 0
+    priority_jordan_months: [11, 12, 1, 2]   # Session 10b: the model is selected on these months (E1)
+    blocked_buffer_days: 14                  # days on each side of a held-out period that no training sees
+    # Genuine production drops in the source data (docs/DATA_REPORT.md section 4): kept in the data for the anomaly
+    # logic, excluded from fitting and from the error measures, and reported separately.
+    excluded_fault_days: ["2025-10-04", "2025-10-05", "2025-10-06"]
+    seasonal_bias_target_pct: 5   # target (not forced): |daily bias| per Jordan month in the month-by-month check
+
+# Decision Engine (Session 9): evidence checks for the diagnosis of an energy case (docs/ASSUMPTIONS.md C77-C83).
+diagnosis:
+  inspection_context_days: 7          # the latest inspection up to this many days before the end of a case day
+  min_stopped_minutes: 30             # a production stop under strong sunlight (energy_data.outage_*) of at least this long
+  high_temperature_c: 35              # daytime mean air temperature from which heat is a possible cause
+  low_sunlight_ratio: 0.7             # the day's sunlight below 70% of the reference average is reported (low kWh only)
+  sunlight_reference_days: 30         # reference days for that comparison (at least half must have results)
+  estimator_margin_pct: 5             # margin added to the known estimator error, bias and backup-sensor deviation
+  monthly_bias_min_days: 15           # monthly bias (B) is evidence only with at least this many distinct days
+  monthly_bias_min_pct: 5             # ... and only when the month is at least this far below the estimate
+  backup_sensor_min_share: 0.5        # (C) most of the day's expected energy came from the backup sensor
+  # Documented limitation (docs/DATA_REPORT.md section 4): the ratio main sensor (GHI) / backup sensor (pyranometer)
+  # varies with the season from 0.91 to 1.24. Leave empty if no limitation is documented: then (C) never applies.
+  backup_sensor_ratio_range: [0.91, 1.24]
+
+session_hours: 8
+# Reports (spec §6, §9.6): a generated report is stored as a snapshot; the PDF is rendered from it only.
+report_snapshot_hours: 24
+poll_seconds: 30
+min_password_length: 6
+upload_max_mb: 10
+avatar_max_mb: 2
+
+daylight_irradiance_min_wm2: 10
+
+# Real energy data: cleaning rules for Yulara_2025.csv (spec §5.2, Session 7; docs/DATA_REPORT.md section 4).
+energy_data:
+  # Rated (nameplate) capacity of the source installation that the production column measures. Production is
+  # divided by it to get kWh per kWp, which the screens multiply by the system capacity in Settings
+  # (e.g. 20 panels = 11 kWp). Source: the published total of all sites (DKA Solar Centre, 1,820 kW); it matches the
+  # meters site by site (docs/DATA_REPORT.md section 4). Empty -> SOURCE.txt -> 99th percentile fallback.
+  source_rated_capacity_kw: 1820
+  interval_minutes: 5
+  error_code: 99999.9                     # sensor error value in the file
+  irradiance_valid_range_wm2: [-20, 1300]  # outside -> missing (spec §5.2.1)
+  temperature_valid_range_c: [-30, 70]
+  valid_day_hours: [6, 18]                # the intervals that decide whether a day is valid
+  valid_day_min_coverage: 0.70            # production and irradiance both present (spec §5.2.1)
+  frozen_power_min_intervals: 12          # an (almost) unchanged non-zero power for 1 hour = frozen logger value
+  frozen_power_min_kw: 1.0
+  frozen_power_tolerance_kw: 0.05         # "almost unchanged": every 5-minute step within 0.05 kW
+  night_hours: [21, 4]                    # production reported 21:00-04:00 = frozen value (no sun at the site)
+  outage_irradiance_min_wm2: 200          # calibration quality filter: high irradiance ...
+  outage_power_max_fraction: 0.02         # ... with production below 2% of rated = outage (spec §5.3)
+  min_valid_days: 300                     # fewer valid days -> the preparation stops (dataset unreliable)
+  split: {train: 0.70, validation: 0.15}  # chronological; the rest (15%) is the test part
+
+# Image-set rules (spec §4.3, §5.5.2).
+image_set:
+  min_images_per_class: 5     # stop if any class has fewer
+  warn_images_per_class: 10   # warn if any class has fewer
+  # Session 11 training (ml/images/train_image_model.py). Fixed before the first run; nothing is tuned on the folds.
+  training:
+    cv_folds: 5                    # stratified, grouped; the smallest class (10 photos) gives 2 test photos per fold
+    cv_repeats: 5                  # repeated with different shuffles: mean and standard deviation over 25 folds
+    random_state: 0
+    augment_copies: 4              # per training photo: flips, small rotations, brightness changes
+    max_rotation_deg: 10
+    brightness_range: [0.8, 1.2]
+    classifier_c: 1.0              # logistic regression strength (fixed, not tuned)
+    near_duplicate_cosine: 0.95    # photos at least this similar (MobileNetV2 features) stay in the same fold
+    near_duplicate_hash_bits: 6    # or a difference hash within this many bits
+    max_seconds_per_image: 2.0     # spec §5.5.2: classification under two seconds
+
+# Photo assessment after classification (Session 14, app.services.photo_assessment). Every threshold was measured
+# on the project's own images with ml/images/evaluate_assessment.py (models/image_assessment.json, DATA_REPORT 7).
+photo_assessment:
+  reference_neighbours: 5     # similarity = mean cosine similarity to the 5 most similar project photos
+  min_similarity: 0.45        # below: "not a solar panel" (rejected, nothing stored)
+  min_panel_share: 0.35       # below this share of the photo recognised as panel surface: rejected
+  min_confidence_pct: 60      # below: "uncertain" (shown with a warning, nothing stored, no energy change)
+  # Session 15: APPROVED energy-loss lookup tables (initial values, approved by the project owner). The ONE place
+  # where they are defined: [affected area %, energy loss %] reference points of the INSPECTED panel. Between two
+  # points the loss is interpolated linearly; below the second point (5 %) it is 0; an area above 100 % counts as
+  # 100 %. The loss is never the area itself (ASSUMPTIONS C111). Change values here only with the owner's approval.
+  energy_loss_tables:
+    dust_and_droppings:   # Dusty and Bird Droppings use exactly the same table
+      - [0, 0]
+      - [5, 0]
+      - [10, 2]
+      - [20, 5]
+      - [30, 10]
+      - [40, 15]
+      - [50, 20]
+      - [60, 25]
+      - [70, 30]
+      - [80, 35]
+      - [90, 40]
+      - [100, 45]
+    physical_damage:
+      - [0, 0]
+      - [5, 0]
+      - [10, 5]
+      - [20, 10]
+      - [30, 20]
+      - [40, 35]
+      - [50, 50]
+      - [60, 65]
+      - [70, 80]
+      - [80, 90]
+      - [90, 100]
+      - [100, 100]
+  energy_loss_table_of:       # which table each condition uses (Clean: no loss; Electrical Fault: never a table)
+    Dusty: dust_and_droppings
+    Bird Droppings: dust_and_droppings
+    Physical Damage: physical_damage
+  # Session 16: a recommendation ("Panel needs cleaning." / "Technician inspection required.") and a Physical Damage
+  # alert only for a damage percentage ABOVE this value (the whole-number percentage shown); 5 % or less: none.
+  action_threshold_pct: 5
+  # Electrical Fault: a photo alone never reduces expected energy. Only after an independent confirmation that the
+  # panel stopped producing (POST /api/inspections/{id}/confirm-fault) its expected energy becomes 0 kWh (fixed rule,
+  # app.services.panel_condition.CONFIRMED_FAULT_LOSS_PCT).
+
+# Weather (Session 14, app.weather). Shown ONLY in the Dashboard's System Status; it never changes energy values.
+# Provider: Open-Meteo (no API key needed, so there is no secret). Current weather: its forecast API ("current"
+# values, a model analysis updated every 15 minutes). Historical: its archive API (ERA5 reanalysis, hourly).
+weather:
+  enabled: true                 # fetch current weather at startup and every refresh_minutes (tests switch it off)
+  current_url: https://api.open-meteo.com/v1/forecast
+  archive_url: https://archive-api.open-meteo.com/v1/archive
+  refresh_minutes: 30
+  timeout_seconds: 10
+  current_max_age_minutes: 60   # a fetched result is "current" while the last attempt worked and it is this recent
+  cloudy_min_cloud_cover_pct: 62.5   # 5/8 of the sky (oktas) and more: "mostly cloudy"/"overcast" = Cloudy
+  rain_min_precipitation_mm: 0.1     # the smallest measurable amount; snow and drizzle also count as Rainy
+  coordinates:                  # latitude, longitude of the System Settings locations
+    "Amman, Jordan": [31.95, 35.93]
+    "Irbid, Jordan": [32.56, 35.85]
+    "Zarqa, Jordan": [32.07, 36.09]
+  fallback_location: "Amman, Jordan"
+  history:                      # python -m app.weather.history: November-February of these winters, Amman
+    location: "Amman, Jordan"
+    first_winter: 2020          # November 2020 - February 2021
+    last_winter: 2025           # November 2025 - February 2026
+    months: [11, 12, 1, 2]
+
+# Demo Dataset materialisation (spec §5.7, U4): number of past days (before today) kept as demo
+# energy readings. 31 covers the last 7 closed days, the current month and the Reports default of 30 days.
+demo:
+  history_days: 31
+
+# Paths are relative to the project root (the folder that contains this config folder).
+paths:
+  database: backend/data/solarguard.db
+  dataset_stats: models/dataset_stats.json
+  demo_dataset: backend/app/demo/demo_dataset.json
+  raw_images: "Data/Raw images"   # photo folders, one per class (feeds models/dataset_stats.json, spec U2)
+  energy_dataset: Data/Dataset/Yulara_2025.csv            # original, read-only
+  energy_source_info: Data/Dataset/SOURCE.txt             # optional: rated capacity of the source plant
+  energy_prepared: Data/Prepared/yulara_2025_prepared.csv  # written by: python -m app.energy_data.prepare
+  energy_data_report: models/energy_data_report.json
+  energy_baseline: models/energy_baseline.json
+  energy_model: models/energy_model.joblib        # Session 10: written by ml/energy/train_energy_model.py
+  energy_metrics: models/energy_metrics.json
+  image_model: models/image_model.tflite          # Session 11: written by ml/images/train_image_model.py
+  image_metrics: models/image_metrics.json
+  image_confusion_matrix: models/image_confusion_matrix.png
+  image_reference: models/image_reference.npz          # Session 14: written by ml/images/evaluate_assessment.py
+  image_assessment_metrics: models/image_assessment.json
+  weather_raw: Data/Weather/raw                          # Session 14: python -m app.weather.history (as downloaded)
+  weather_history: Data/Weather/amman_winter_hourly.csv  # cleaned (Asia/Amman time, original units)
+  weather_history_report: models/weather_history_report.json

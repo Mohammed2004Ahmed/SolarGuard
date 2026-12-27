@@ -1,0 +1,68 @@
+{
+  "method": "irradiance_baseline",
+  "description": "Interim expected energy until the trained prediction model (Session 10): measured irradiance of the interval x a performance factor calibrated on the training days, one factor per irradiance gauge (the GHI sensor and the fallback pyranometer read differently). 0 below the daylight threshold; no value when irradiance is missing.",
+  "performance_factors": {
+    "ghi": 0.526843062813116,
+    "pyranometer": 0.5069272363641825
+  },
+  "daylight_irradiance_min_wm2": 10.0,
+  "interval_minutes": 5,
+  "split": {
+    "train": {
+      "days": 223,
+      "first": "2025-01-01",
+      "last": "2025-09-12"
+    },
+    "validation": {
+      "days": 47,
+      "first": "2025-09-13",
+      "last": "2025-11-09"
+    },
+    "test": {
+      "days": 48,
+      "first": "2025-11-10",
+      "last": "2025-12-30"
+    }
+  },
+  "metrics": {
+    "train": {
+      "days": 223,
+      "daylight_intervals": 28536,
+      "mae_kwh_per_kwp": 0.005868658748109102,
+      "rmse_kwh_per_kwp": 0.0073754251360670185,
+      "r2": 0.6130692260805695,
+      "daily_mape_pct": 8.741154257879128,
+      "daily_median_ape_pct": 6.30046652440836,
+      "daily_bias_pct": -0.037907302075745886,
+      "days_below_half_of_expected": []
+    },
+    "validation": {
+      "days": 47,
+      "daylight_intervals": 6329,
+      "mae_kwh_per_kwp": 0.008347627958782276,
+      "rmse_kwh_per_kwp": 0.011826164399221727,
+      "r2": 0.3477196285495331,
+      "daily_mape_pct": 41.32630450659441,
+      "daily_median_ape_pct": 15.474627321817641,
+      "daily_bias_pct": 14.194495247415805,
+      "days_below_half_of_expected": [
+        "2025-10-04",
+        "2025-10-05",
+        "2025-10-06"
+      ]
+    },
+    "test": {
+      "days": 48,
+      "daylight_intervals": 6901,
+      "mae_kwh_per_kwp": 0.005150381154921047,
+      "rmse_kwh_per_kwp": 0.0068827717611202165,
+      "r2": 0.8294029529616561,
+      "daily_mape_pct": 7.496319704222673,
+      "daily_median_ape_pct": 4.9709349947912385,
+      "daily_bias_pct": 0.6833378994441475,
+      "days_below_half_of_expected": []
+    }
+  },
+  "daily_mape": 7.496319704222673,
+  "rated_capacity_kw": 1820.0
+}

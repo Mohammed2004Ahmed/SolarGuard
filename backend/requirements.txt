@@ -1,0 +1,24 @@
+# SolarGuard backend - pinned (spec §1 rule 12). Session 1 set; later sessions add their own pins
+# (python-multipart: Session 4, ReportLab: Session 8, ML stack: Sessions 7-10, TensorFlow: Session 11).
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn[standard]==0.55.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+bcrypt==5.1.0
+PyJWT==2.15.1
+PyYAML==6.0.4
+tzdata==2026.6
+python-multipart==0.0.34   # Session 4: image upload (multipart form)
+numpy==2.4.6               # Session 7: preparation of the energy dataset (python -m app.energy_data.prepare)
+pandas==3.1.2              # Session 7
+reportlab==5.1.3           # Session 8: report PDF (spec §4.1: ReportLab, pure Python)
+scikit-learn==1.9.1        # Session 10: the expected-energy prediction model (also installs scipy, threadpoolctl)
+joblib==1.6.0              # Session 10: models/energy_model.joblib
+pillow==13.0.0             # Session 11: photo decoding and resizing for the image model (already installed with ReportLab)
+tensorflow==2.22.0         # Session 11: MobileNetV2 training (ml/images) and the TFLite runtime for models/image_model.tflite
+
+# tests
+pytest==9.2.0
+httpx2==2.18.0
+pypdf==7.3.1               # Session 8: tests read the text of generated PDFs

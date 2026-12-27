@@ -1,0 +1,595 @@
+{
+  "generated_at": "2026-12-26T12:30:37Z",
+  "session": 16,
+  "model_file": "image_model.tflite",
+  "reference_file": "image_reference.npz",
+  "photos": 73,
+  "near_identical_pairs": [
+    [
+      "Clean/Clean 21",
+      "Clean/Clean 6"
+    ]
+  ],
+  "settings": {
+    "reference_neighbours": 5,
+    "min_similarity": 0.45,
+    "min_panel_share": 0.35,
+    "min_confidence_pct": 60,
+    "energy_loss_tables": {
+      "dust_and_droppings": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          30,
+          10
+        ],
+        [
+          40,
+          15
+        ],
+        [
+          50,
+          20
+        ],
+        [
+          60,
+          25
+        ],
+        [
+          70,
+          30
+        ],
+        [
+          80,
+          35
+        ],
+        [
+          90,
+          40
+        ],
+        [
+          100,
+          45
+        ]
+      ],
+      "physical_damage": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          30,
+          20
+        ],
+        [
+          40,
+          35
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          60,
+          65
+        ],
+        [
+          70,
+          80
+        ],
+        [
+          80,
+          90
+        ],
+        [
+          90,
+          100
+        ],
+        [
+          100,
+          100
+        ]
+      ]
+    },
+    "energy_loss_table_of": {
+      "Dusty": "dust_and_droppings",
+      "Bird Droppings": "dust_and_droppings",
+      "Physical Damage": "physical_damage"
+    },
+    "action_threshold_pct": 5
+  },
+  "surface_rules": {
+    "ANALYSIS_SIDE": 384,
+    "TILE": 24,
+    "CRACK_TOPHAT": 0.12,
+    "CRACK_DENSITY": 0.06,
+    "CRACK_DOMINANCE": 0.62,
+    "ORIENTATION_BINS": 18,
+    "CRACK_CLOSE_TILES": 1,
+    "DEPOSIT_MAX_ELONGATION": 4.0,
+    "DEPOSIT_MAX_SHARE": 0.15
+  },
+  "not_a_panel_check": {
+    "rule": "rejected if similarity < min_similarity or panel_share < min_panel_share",
+    "project_photos_leave_one_out_similarity": {
+      "n": 73,
+      "mean": 0.6540702414022733,
+      "median": 0.6618736386299133,
+      "p75": 0.7224869132041931,
+      "p90": 0.7516362428665161,
+      "min": 0.45783647894859314,
+      "max": 0.7988646626472473
+    },
+    "project_photos_lowest_similarity": [
+      {
+        "photo": "Dusty/Dusty 3",
+        "similarity": 0.458
+      },
+      {
+        "photo": "Electrical Fault/Electrical Fault 6",
+        "similarity": 0.488
+      },
+      {
+        "photo": "Physical Damage/Physical Damage 6",
+        "similarity": 0.504
+      },
+      {
+        "photo": "Electrical Fault/Electrical Fault 11",
+        "similarity": 0.506
+      },
+      {
+        "photo": "Physical Damage/Physical Damage 7",
+        "similarity": 0.511
+      }
+    ],
+    "project_photos_rejected_leave_one_out": [],
+    "project_photos_panel_share": {
+      "n": 73,
+      "mean": 0.9619342305501282,
+      "median": 0.9967032358156028,
+      "p75": 1.0,
+      "p90": 1.0,
+      "min": 0.7452170484727756,
+      "max": 1.0
+    },
+    "negatives": [
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Alerts.jpeg",
+        "kind": "screen",
+        "similarity": 0.2875980734825134,
+        "panel_share": 0.5384418808411215,
+        "confidence_pct": 60.29812240600586,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Dashboard.jpeg",
+        "kind": "screen",
+        "similarity": 0.30055299401283264,
+        "panel_share": 0.5546632751937984,
+        "confidence_pct": 63.93815231323242,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Energy monitoring.jpeg",
+        "kind": "screen",
+        "similarity": 0.3619365692138672,
+        "panel_share": 0.40814976092896177,
+        "confidence_pct": 81.75765991210938,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Login.jpeg",
+        "kind": "screen",
+        "similarity": 0.46630859375,
+        "panel_share": 0.341220953525641,
+        "confidence_pct": 74.74583435058594,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Panel inspection.jpeg",
+        "kind": "screen",
+        "similarity": 0.3523719012737274,
+        "panel_share": 0.40665536556603776,
+        "confidence_pct": 76.2248306274414,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Reports.jpeg",
+        "kind": "screen",
+        "similarity": 0.2791864275932312,
+        "panel_share": 0.387406643081761,
+        "confidence_pct": 52.854000091552734,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Design and Documentation/UI - UX  Screens/Settings.jpeg",
+        "kind": "screen",
+        "similarity": 0.2540583610534668,
+        "panel_share": 0.4380084325396825,
+        "confidence_pct": 63.06847381591797,
+        "outcome": "rejected"
+      },
+      {
+        "image": "models/image_confusion_matrix.png",
+        "kind": "chart",
+        "similarity": 0.36069974303245544,
+        "panel_share": 0.6322423986486486,
+        "confidence_pct": 61.29606246948242,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/login_bg.jpeg [sky]",
+        "kind": "background crop",
+        "similarity": 0.31477704644203186,
+        "panel_share": 0.00019778481012658228,
+        "confidence_pct": 38.181068420410156,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/login_bg.jpeg [trees and hills]",
+        "kind": "background crop",
+        "similarity": 0.3681742548942566,
+        "panel_share": 0.4750162760416667,
+        "confidence_pct": 37.474884033203125,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/login_bg.jpeg [tree]",
+        "kind": "background crop",
+        "similarity": 0.29740679264068604,
+        "panel_share": 0.34184704184704184,
+        "confidence_pct": 86.37322998046875,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/sidebar_bottom.jpeg [grass and path]",
+        "kind": "background crop",
+        "similarity": 0.37478601932525635,
+        "panel_share": 0.45418595679012347,
+        "confidence_pct": 90.3125,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/sidebar_bottom.jpeg [trees]",
+        "kind": "background crop",
+        "similarity": 0.33028411865234375,
+        "panel_share": 0.6010038746037337,
+        "confidence_pct": 75.90284729003906,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/sidebar_bottom.jpeg [sky]",
+        "kind": "background crop",
+        "similarity": 0.3969554305076599,
+        "panel_share": 1.0,
+        "confidence_pct": 59.29269027709961,
+        "outcome": "rejected"
+      },
+      {
+        "image": "frontend/src/assets/sidebar_bottom.jpeg [trees]",
+        "kind": "background crop",
+        "similarity": 0.33235466480255127,
+        "panel_share": 0.25116279069767444,
+        "confidence_pct": 53.521942138671875,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Data/Raw images/Clean/Clean 4.jpeg [roofs and sky]",
+        "kind": "background crop",
+        "similarity": 0.48669424653053284,
+        "panel_share": 0.9768721846846847,
+        "confidence_pct": 52.963375091552734,
+        "outcome": "uncertain"
+      },
+      {
+        "image": "Data/Raw images/Clean/Clean 10.jpeg [sky and chimney]",
+        "kind": "background crop",
+        "similarity": 0.3963801860809326,
+        "panel_share": 0.21726516812865498,
+        "confidence_pct": 66.05799865722656,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Data/Raw images/Clean/Clean 11.jpeg [trees]",
+        "kind": "background crop",
+        "similarity": 0.3830805718898773,
+        "panel_share": 0.8510717677384344,
+        "confidence_pct": 85.60991668701172,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Data/Raw images/Electrical Fault/Electrical Fault 4.jpeg [trees and road]",
+        "kind": "background crop",
+        "similarity": 0.4583570957183838,
+        "panel_share": 0.8033854166666666,
+        "confidence_pct": 50.712806701660156,
+        "outcome": "uncertain"
+      },
+      {
+        "image": "Data/Raw images/Electrical Fault/Electrical Fault 13.jpeg [grass]",
+        "kind": "background crop",
+        "similarity": 0.4166155457496643,
+        "panel_share": 0.9843293128654971,
+        "confidence_pct": 93.33570861816406,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Data/Raw images/Physical Damage/Physical Damage 3.jpeg [gravel]",
+        "kind": "background crop",
+        "similarity": 0.39025408029556274,
+        "panel_share": 0.9949324324324325,
+        "confidence_pct": 79.1490707397461,
+        "outcome": "rejected"
+      },
+      {
+        "image": "Data/Raw images/Clean/Clean 7.jpeg [roof tiles and rail]",
+        "kind": "background crop",
+        "similarity": 0.40277233719825745,
+        "panel_share": 0.4270244821092279,
+        "confidence_pct": 35.900299072265625,
+        "outcome": "rejected"
+      }
+    ],
+    "negatives_rejected": 20,
+    "negatives_uncertain": 2,
+    "negatives_accepted": [],
+    "extra_panel_photos": [
+      {
+        "image": "frontend/src/assets/login_bg.jpeg",
+        "kind": "panel photo (not a training photo)",
+        "similarity": 0.6345297694206238,
+        "panel_share": 0.3852261178861789,
+        "confidence_pct": 92.39582061767578,
+        "outcome": "accepted"
+      },
+      {
+        "image": "frontend/src/assets/sidebar_bottom.jpeg",
+        "kind": "panel photo (not a training photo)",
+        "similarity": 0.6370324492454529,
+        "panel_share": 0.5115379050925926,
+        "confidence_pct": 81.51017761230469,
+        "outcome": "accepted"
+      }
+    ]
+  },
+  "confidence": {
+    "method": "held-out predictions of the training script's repeated grouped cross-validation",
+    "predictions": 365,
+    "accuracy": 0.7534246575342466,
+    "levels": [
+      {
+        "min_confidence_pct": 40,
+        "share_kept": 0.9835616438356164,
+        "accuracy_kept": 0.7604456824512534,
+        "accuracy_below": 0.3333333333333333
+      },
+      {
+        "min_confidence_pct": 45,
+        "share_kept": 0.9671232876712329,
+        "accuracy_kept": 0.7677053824362606,
+        "accuracy_below": 0.3333333333333333
+      },
+      {
+        "min_confidence_pct": 50,
+        "share_kept": 0.9260273972602739,
+        "accuracy_kept": 0.7869822485207101,
+        "accuracy_below": 0.3333333333333333
+      },
+      {
+        "min_confidence_pct": 55,
+        "share_kept": 0.8657534246575342,
+        "accuracy_kept": 0.8164556962025317,
+        "accuracy_below": 0.3469387755102041
+      },
+      {
+        "min_confidence_pct": 60,
+        "share_kept": 0.810958904109589,
+        "accuracy_kept": 0.8344594594594594,
+        "accuracy_below": 0.4057971014492754
+      },
+      {
+        "min_confidence_pct": 65,
+        "share_kept": 0.7671232876712328,
+        "accuracy_kept": 0.8428571428571429,
+        "accuracy_below": 0.4588235294117647
+      },
+      {
+        "min_confidence_pct": 70,
+        "share_kept": 0.7424657534246575,
+        "accuracy_kept": 0.8450184501845018,
+        "accuracy_below": 0.48936170212765956
+      },
+      {
+        "min_confidence_pct": 75,
+        "share_kept": 0.6904109589041096,
+        "accuracy_kept": 0.873015873015873,
+        "accuracy_below": 0.48672566371681414
+      },
+      {
+        "min_confidence_pct": 80,
+        "share_kept": 0.6575342465753424,
+        "accuracy_kept": 0.8875,
+        "accuracy_below": 0.496
+      },
+      {
+        "min_confidence_pct": 85,
+        "share_kept": 0.6109589041095891,
+        "accuracy_kept": 0.8968609865470852,
+        "accuracy_below": 0.528169014084507
+      },
+      {
+        "min_confidence_pct": 90,
+        "share_kept": 0.5616438356164384,
+        "accuracy_kept": 0.8926829268292683,
+        "accuracy_below": 0.575
+      }
+    ],
+    "training_photos_below_min_confidence_final_model": []
+  },
+  "affected_area": {
+    "clean_photos_noise_floor_pct": {
+      "dusty_rule": {
+        "n": 25,
+        "mean": 21.171836251780373,
+        "median": 16.29512410123517,
+        "p75": 30.09562375518558,
+        "p90": 48.01525814440799,
+        "min": 0.6022362684801262,
+        "max": 72.81899541607044
+      },
+      "deposit_rule": {
+        "n": 25,
+        "mean": 1.2056257344125085,
+        "median": 0.7525288593751666,
+        "p75": 1.2814727912643262,
+        "p90": 2.798892969184771,
+        "min": 0.057954216169226316,
+        "max": 4.688457369090823
+      },
+      "crack_rule": {
+        "n": 25,
+        "mean": 1.9148783171913104,
+        "median": 0.0,
+        "p75": 0.4166666666666667,
+        "p90": 1.8172943147678287,
+        "min": 0.0,
+        "max": 23.632026014678846
+      }
+    },
+    "dust_donors_whole_photo_pct": {
+      "Dusty 2": 99.6,
+      "Dusty 4": 91.1,
+      "Dusty 8": 64.0,
+      "Dusty 9": 82.4
+    },
+    "dust_composites": {
+      "count": 300,
+      "mae": 11.706792713992492,
+      "within_10_points": 0.5566666666666666,
+      "within_20_points": 0.82,
+      "by_nominal_pct": {
+        "25": {
+          "n": 100,
+          "estimate_mean": 37.276615047574765,
+          "error_mean": 12.276615047574765,
+          "mae": 13.986887920696368,
+          "p90_abs_error": 38.823052878985074
+        },
+        "50": {
+          "n": 100,
+          "estimate_mean": 52.856244603452986,
+          "error_mean": 2.856244603452985,
+          "mae": 10.271474956889215,
+          "p90_abs_error": 22.217313750707998
+        },
+        "75": {
+          "n": 100,
+          "estimate_mean": 68.92487570319058,
+          "error_mean": -6.075124296809427,
+          "mae": 10.862015264391891,
+          "p90_abs_error": 23.975015067005735
+        }
+      }
+    },
+    "crack_donors_whole_photo_pct": {
+      "Physical Damage 2": 96.2,
+      "Physical Damage 6": 98.7
+    },
+    "crack_composites": {
+      "count": 150,
+      "mae": 4.1547559660805184,
+      "within_10_points": 0.9333333333333333,
+      "within_20_points": 0.98,
+      "by_nominal_pct": {
+        "25": {
+          "n": 50,
+          "estimate_mean": 27.30263515098075,
+          "error_mean": 2.302635150980751,
+          "mae": 4.339225352351832,
+          "p90_abs_error": 6.524222252834822
+        },
+        "50": {
+          "n": 50,
+          "estimate_mean": 53.29171538112566,
+          "error_mean": 3.291715381125666,
+          "mae": 5.110492881887267,
+          "p90_abs_error": 9.881042466335797
+        },
+        "75": {
+          "n": 50,
+          "estimate_mean": 75.6063771456895,
+          "error_mean": 0.6063771456895188,
+          "mae": 3.0145496640024576,
+          "p90_abs_error": 5.034304803731931
+        }
+      }
+    },
+    "class_photos_pct": {
+      "Dusty": {
+        "Dusty/Dusty 1": 98.9,
+        "Dusty/Dusty 10": 53.9,
+        "Dusty/Dusty 2": 99.6,
+        "Dusty/Dusty 3": 75.7,
+        "Dusty/Dusty 4": 91.1,
+        "Dusty/Dusty 5": 72.3,
+        "Dusty/Dusty 6": 36.9,
+        "Dusty/Dusty 7": 29.2,
+        "Dusty/Dusty 8": 64.0,
+        "Dusty/Dusty 9": 82.4
+      },
+      "Bird Droppings": {
+        "Bird Droppings/Bird Droppings 1": 2.6,
+        "Bird Droppings/Bird Droppings 10": 0.3,
+        "Bird Droppings/Bird Droppings 2": 3.3,
+        "Bird Droppings/Bird Droppings 3": 1.2,
+        "Bird Droppings/Bird Droppings 4": 5.4,
+        "Bird Droppings/Bird Droppings 5": 0.5,
+        "Bird Droppings/Bird Droppings 6": 3.0,
+        "Bird Droppings/Bird Droppings 7": 10.5,
+        "Bird Droppings/Bird Droppings 8": 3.3,
+        "Bird Droppings/Bird Droppings 9": 2.2
+      },
+      "Physical Damage": {
+        "Physical Damage/Physical Damage 1": 18.2,
+        "Physical Damage/Physical Damage 10": 49.2,
+        "Physical Damage/Physical Damage 11": 50.0,
+        "Physical Damage/Physical Damage 12": 61.4,
+        "Physical Damage/Physical Damage 13": 67.5,
+        "Physical Damage/Physical Damage 2": 96.2,
+        "Physical Damage/Physical Damage 3": 99.1,
+        "Physical Damage/Physical Damage 4": 40.9,
+        "Physical Damage/Physical Damage 5": 17.9,
+        "Physical Damage/Physical Damage 6": 98.7,
+        "Physical Damage/Physical Damage 7": 15.0,
+        "Physical Damage/Physical Damage 8": 80.8,
+        "Physical Damage/Physical Damage 9": 25.0
+      }
+    }
+  }
+}

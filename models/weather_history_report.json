@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-12-20T17:42:10Z",
+  "session": 14,
+  "source": "Open-Meteo Historical Weather API (archive-api.open-meteo.com), ERA5 reanalysis (ECMWF / Copernicus)",
+  "location": "Amman, Jordan",
+  "requested_latitude": 31.95,
+  "requested_longitude": 35.93,
+  "period": {
+    "winters": "November 2020 - February 2026",
+    "months": [
+      1,
+      2,
+      11,
+      12
+    ],
+    "first_hour_local": "2020-11-01T00:00+02:00",
+    "last_hour_local": "2026-02-28T23:00+03:00"
+  },
+  "time_zone": "Asia/Amman (local); the raw files are in UTC",
+  "units": {
+    "temperature_c": "°C",
+    "cloud_cover_pct": "%",
+    "precipitation_mm": "mm (sum of the preceding hour)",
+    "relative_humidity_pct": "%",
+    "wind_speed_kmh": "km/h",
+    "shortwave_radiation_wm2": "W/m² (mean of the preceding hour)",
+    "weather_code": "WMO code"
+  },
+  "conversions": "none: every value keeps the provider's unit",
+  "raw_files": [
+    {
+      "file": "open_meteo_era5_amman_2020-11_2021-02.json",
+      "start": "2020-10-31",
+      "end": "2021-02-28",
+      "grid_latitude": 31.95079,
+      "grid_longitude": 35.891567,
+      "elevation_m": 811.0,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "cloud_cover": "%",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "shortwave_radiation": "W/m²",
+        "weather_code": "wmo code"
+      }
+    },
+    {
+      "file": "open_meteo_era5_amman_2021-11_2022-02.json",
+      "start": "2021-10-31",
+      "end": "2022-02-28",
+      "grid_latitude": 31.95079,
+      "grid_longitude": 35.891567,
+      "elevation_m": 811.0,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "cloud_cover": "%",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "shortwave_radiation": "W/m²",
+        "weather_code": "wmo code"
+      }
+    },
+    {
+      "file": "open_meteo_era5_amman_2022-11_2023-02.json",
+      "start": "2022-10-31",
+      "end": "2023-02-28",
+      "grid_latitude": 31.95079,
+      "grid_longitude": 35.891567,
+      "elevation_m": 811.0,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "cloud_cover": "%",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "shortwave_radiation": "W/m²",
+        "weather_code": "wmo code"
+      }
+    },
+    {
+      "file": "open_meteo_era5_amman_2023-11_2024-02.json",
+      "start": "2023-10-31",
+      "end": "2024-02-29",
+      "grid_latitude": 31.95079,
+      "grid_longitude": 35.891567,
+      "elevation_m": 811.0,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "cloud_cover": "%",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "shortwave_radiation": "W/m²",
+        "weather_code": "wmo code"
+      }
+    },
+    {
+      "file": "open_meteo_era5_amman_2024-11_2025-02.json",
+      "start": "2024-10-31",
+      "end": "2025-02-28",
+      "grid_latitude": 31.95079,
+      "grid_longitude": 35.891567,
+      "elevation_m": 811.0,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "cloud_cover": "%",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "shortwave_radiation": "W/m²",
+        "weather_code": "wmo code"
+      }
+    },
+    {
+      "file": "open_meteo_era5_amman_2025-11_2026-02.json",
+      "start": "2025-10-31",
+      "end": "2026-02-28",
+      "grid_latitude": 31.95079,
+      "grid_longitude": 35.891567,
+      "elevation_m": 811.0,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "cloud_cover": "%",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "shortwave_radiation": "W/m²",
+        "weather_code": "wmo code"
+      }
+    }
+  ],
+  "cleaned_file": "Data/Weather/amman_winter_hourly.csv",
+  "rows": 17303,
+  "missing_values": {
+    "temperature_c": 0,
+    "cloud_cover_pct": 0,
+    "precipitation_mm": 0,
+    "relative_humidity_pct": 0,
+    "wind_speed_kmh": 0,
+    "shortwave_radiation_wm2": 0,
+    "weather_code": 0
+  },
+  "months": {
+    "1": {
+      "hours": 4464,
+      "days": 186,
+      "mean_temperature_c": 9.01,
+      "mean_cloud_cover_pct": 43.29,
+      "mean_relative_humidity_pct": 73.0,
+      "mean_wind_speed_kmh": 12.42,
+      "mean_daily_precipitation_mm": 1.88,
+      "share_of_days_with_precipitation": 0.366,
+      "mean_daily_shortwave_kwh_m2": 3.26,
+      "hours_by_status": {
+        "Normal / Clear": 2711,
+        "Cloudy": 1095,
+        "Rainy": 658
+      }
+    },
+    "2": {
+      "hours": 4055,
+      "days": 169,
+      "mean_temperature_c": 9.27,
+      "mean_cloud_cover_pct": 40.58,
+      "mean_relative_humidity_pct": 71.54,
+      "mean_wind_speed_kmh": 12.56,
+      "mean_daily_precipitation_mm": 1.99,
+      "share_of_days_with_precipitation": 0.426,
+      "mean_daily_shortwave_kwh_m2": 4.15,
+      "hours_by_status": {
+        "Normal / Clear": 2537,
+        "Cloudy": 887,
+        "Rainy": 631
+      }
+    },
+    "11": {
+      "hours": 4320,
+      "days": 180,
+      "mean_temperature_c": 15.84,
+      "mean_cloud_cover_pct": 32.74,
+      "mean_relative_humidity_pct": 62.94,
+      "mean_wind_speed_kmh": 10.88,
+      "mean_daily_precipitation_mm": 1.23,
+      "share_of_days_with_precipitation": 0.322,
+      "mean_daily_shortwave_kwh_m2": 3.66,
+      "hours_by_status": {
+        "Normal / Clear": 3089,
+        "Rainy": 410,
+        "Cloudy": 821
+      }
+    },
+    "12": {
+      "hours": 4464,
+      "days": 186,
+      "mean_temperature_c": 10.98,
+      "mean_cloud_cover_pct": 40.53,
+      "mean_relative_humidity_pct": 72.01,
+      "mean_wind_speed_kmh": 11.63,
+      "mean_daily_precipitation_mm": 1.07,
+      "share_of_days_with_precipitation": 0.317,
+      "mean_daily_shortwave_kwh_m2": 3.11,
+      "hours_by_status": {
+        "Normal / Clear": 2844,
+        "Rainy": 498,
+        "Cloudy": 1122
+      }
+    }
+  }
+}

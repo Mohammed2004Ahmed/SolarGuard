@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-12-10T14:18:31Z",
+  "session": 11,
+  "model_file": "image_model.tflite",
+  "model_sha256": "df1f8ae4f95df4e95e11db1c3aeac33ae305168e63486a555ba0537e0c6bb5a4",
+  "classes": [
+    "Clean",
+    "Dusty",
+    "Bird Droppings",
+    "Physical Damage",
+    "Electrical Fault"
+  ],
+  "photos": {
+    "counts": {
+      "Clean": 25,
+      "Dusty": 10,
+      "Bird Droppings": 10,
+      "Physical Damage": 13,
+      "Electrical Fault": 15
+    },
+    "total": 73,
+    "matches_dataset_stats": true,
+    "warnings": []
+  },
+  "method": {
+    "feature_extractor": "MobileNetV2, ImageNet weights, frozen, 224 x 224, global average pooling (1280)",
+    "preprocessing": "EXIF rotation, RGB, whole photo resized to 224 x 224 (bilinear), MobileNetV2 scaling",
+    "classifier": "logistic regression, balanced class weights, C = 1.0 (fixed)",
+    "augmentation": "4 copies per training photo: horizontal flip (50%), rotation up to +-10 degrees, brightness [0.8, 1.2]",
+    "cross_validation": "stratified grouped 5-fold, repeated 5 times (25 folds); test photos are originals only",
+    "versions": {
+      "tensorflow": "2.22.0",
+      "keras": "3.16.0"
+    }
+  },
+  "near_identical_check": {
+    "rule": "cosine similarity >= 0.95 or difference hash within 6 bits",
+    "pairs": [
+      {
+        "a": "Clean/Clean 21.jpeg",
+        "b": "Clean/Clean 6.jpeg",
+        "cosine": 0.9878,
+        "hash_bits_apart": 0,
+        "same_class": true
+      }
+    ],
+    "groups": 72,
+    "highest_similarity_same_class": 0.9878,
+    "highest_similarity_different_class": 0.7613,
+    "median_similarity_all_pairs": 0.4898
+  },
+  "cross_validation": {
+    "accuracy_mean": 0.7535238095238096,
+    "accuracy_std": 0.09624496335144786,
+    "accuracy_min": 0.6,
+    "accuracy_max": 0.9333333333333333,
+    "folds": 25,
+    "accuracy_per_repeat": [
+      0.726027397260274,
+      0.7945205479452054,
+      0.7397260273972602,
+      0.7671232876712328,
+      0.7397260273972602
+    ],
+    "macro_f1_mean": 0.711258316088522,
+    "macro_f1_std": 0.02908663344953492,
+    "per_class": {
+      "Clean": {
+        "precision": {
+          "mean": 0.8390681003584228,
+          "std": 0.02699855137672613
+        },
+        "recall": {
+          "mean": 0.992,
+          "std": 0.016000000000000014
+        },
+        "f1": {
+          "mean": 0.9086413586413586,
+          "std": 0.00957218131165611
+        },
+        "photos": 25
+      },
+      "Dusty": {
+        "precision": {
+          "mean": 0.8133838383838384,
+          "std": 0.03571603476411544
+        },
+        "recall": {
+          "mean": 0.78,
+          "std": 0.09797958971132716
+        },
+        "f1": {
+          "mean": 0.7931495405179616,
+          "std": 0.05434636099132414
+        },
+        "photos": 10
+      },
+      "Bird Droppings": {
+        "precision": {
+          "mean": 0.4683516483516484,
+          "std": 0.08799282007354135
+        },
+        "recall": {
+          "mean": 0.52,
+          "std": 0.039999999999999994
+        },
+        "f1": {
+          "mean": 0.4902898550724638,
+          "std": 0.06438372154577596
+        },
+        "photos": 10
+      },
+      "Physical Damage": {
+        "precision": {
+          "mean": 0.787995337995338,
+          "std": 0.03198318682851128
+        },
+        "recall": {
+          "mean": 0.7384615384615385,
+          "std": 0.03768445758127969
+        },
+        "f1": {
+          "mean": 0.7616923076923078,
+          "std": 0.026291042864657232
+        },
+        "photos": 13
+      },
+      "Electrical Fault": {
+        "precision": {
+          "mean": 0.7466666666666667,
+          "std": 0.09092121131323908
+        },
+        "recall": {
+          "mean": 0.5066666666666666,
+          "std": 0.06798692684790378
+        },
+        "f1": {
+          "mean": 0.6025185185185185,
+          "std": 0.07432786154176468
+        },
+        "photos": 15
+      }
+    },
+    "confusion_matrix_repeat_1": [
+      [
+        25,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        5,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        10,
+        1
+      ],
+      [
+        3,
+        0,
+        4,
+        2,
+        6
+      ]
+    ],
+    "confusion_matrix_all_repeats_summed": [
+      [
+        124,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        39,
+        6,
+        4,
+        1
+      ],
+      [
+        10,
+        7,
+        26,
+        2,
+        5
+      ],
+      [
+        0,
+        2,
+        8,
+        48,
+        7
+      ],
+      [
+        14,
+        0,
+        16,
+        7,
+        38
+      ]
+    ],
+    "training_fold_accuracy_mean": 1.0,
+    "confidence_on_unseen_photos": {
+      "when_correct_mean_pct": 88.4,
+      "when_wrong_mean_pct": 68.2
+    },
+    "suspicious_100_percent": false,
+    "honesty_note": "An estimate on 73 photos: each fold tests about 15 photos, so one photo moves a fold's accuracy by about 7 points. The photos come from one collection; accuracy on photos from other cameras, panels or lighting may be lower."
+  },
+  "final_model": {
+    "trained_on": "all 73 photos and their 292 augmented copies",
+    "stored_model_max_probability_difference": 1.1920928955078125e-07,
+    "stored_as": "TensorFlow Lite (float32), run by TensorFlow's TFLite interpreter",
+    "accuracy_on_its_own_training_photos": 1.0,
+    "note": "Accuracy on its own training photos is not an estimate of real accuracy (see cross_validation)."
+  },
+  "inference": {
+    "model_load_seconds": 0.01,
+    "mean_seconds_per_photo": 0.021,
+    "max_seconds_per_photo": 0.0497,
+    "limit_seconds": 2.0,
+    "within_limit": true,
+    "photos_timed": 73,
+    "backend_agrees_with_training_predictions": "73/73"
+  },
+  "settings": {
+    "cv_folds": 5,
+    "cv_repeats": 5,
+    "random_state": 0,
+    "augment_copies": 4,
+    "max_rotation_deg": 10,
+    "brightness_range": [
+      0.8,
+      1.2
+    ],
+    "classifier_c": 1.0,
+    "near_duplicate_cosine": 0.95,
+    "near_duplicate_hash_bits": 6,
+    "max_seconds_per_image": 2.0
+  },
+  "training_seconds": 44.6
+}

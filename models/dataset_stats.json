@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "Clean": 25,
+    "Dusty": 10,
+    "Bird Droppings": 10,
+    "Physical Damage": 13,
+    "Electrical Fault": 15
+  },
+  "total": 73,
+  "source": "Data/Raw images",
+  "description": "Training images per class (the photos used to train the image model). Feeds the Dashboard Panel Condition Distribution.",
+  "generated_by": "ml/images/dataset_stats.py"
+}

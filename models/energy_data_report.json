@@ -1,0 +1,436 @@
+{
+  "generated_at": "2026-12-09T07:12:37Z",
+  "source_file": "Yulara_2025.csv",
+  "source_sha256": "2f8dd2be35d1152297238071ec2d9eb1f84c2b01c2c817f156cfb128d9cbda55",
+  "columns_used": {
+    "3050_Total_Site_PV_Generation_Active_Power": "kW (site AC active power)",
+    "3052_Environment_DG_Weather_Station_Global_Horizontal_Radiation": "W/m²",
+    "3052_Environment_DG_Weather_Station_Pyranometer_1": "W/m²",
+    "3052_Environment_DG_Weather_Station_Weather_Temperature_Celsius": "°C"
+  },
+  "timestamps": {
+    "rows": 105466,
+    "duplicate_timestamps": 0,
+    "fully_duplicated_rows": 0,
+    "rows_off_grid": 74,
+    "rows_merged_into_an_existing_slot": 73,
+    "regular_5_minute_steps": 105312,
+    "irregular_steps": 153,
+    "grid_slots": 105408,
+    "grid_slots_without_row": 15,
+    "first_timestamp": "2025-01-01 00:00:00",
+    "last_timestamp": "2026-01-01 23:55:00",
+    "time_zone": "site local time, no offset in the file (Yulara, Australia)"
+  },
+  "cleaning": {
+    "rated_capacity_kw": 1820.0,
+    "rated_capacity_method": "configured nameplate rating of the source installation",
+    "power": {
+      "missing_in_original": 49,
+      "frozen_values_removed": 477,
+      "negative_values_set_to_zero": 52560,
+      "max_kw_after_cleaning": 1374.6909217834,
+      "max_as_fraction_of_rated": 0.755,
+      "p99_kw": 1106.6,
+      "values_above_rated": 0
+    },
+    "irradiance": {
+      "ghi_valid": 74648,
+      "ghi_error_code_99999_9": 17003,
+      "ghi_out_of_range_or_missing": 30760,
+      "filled_from_pyranometer": 17812,
+      "missing_after_fallback": 12948,
+      "missing_after_fallback_pct": 12.28,
+      "negative_values_set_to_zero": 45722
+    },
+    "temperature": {
+      "missing_or_invalid": 12932,
+      "min_c": -0.69999998807907,
+      "max_c": 44.810001373291
+    }
+  },
+  "frozen_power_episodes": [
+    {
+      "start": "2025-09-29 13:50:00",
+      "end": "2025-09-30 10:15:00",
+      "intervals": 246,
+      "value_kw": 892.839
+    },
+    {
+      "start": "2025-11-07 10:50:00",
+      "end": "2025-11-08 06:00:00",
+      "intervals": 231,
+      "value_kw": 843.227
+    }
+  ],
+  "days": {
+    "total": 366,
+    "first": "2025-01-01",
+    "last": "2026-01-01",
+    "valid": 318,
+    "invalid": 48,
+    "valid_day_rule": "production and irradiance both present for at least 70% of the 06:00-18:00 intervals",
+    "invalid_days": [
+      {
+        "date": "2025-01-02",
+        "coverage_pct": 61.8,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-04",
+        "coverage_pct": 52.8,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-05",
+        "coverage_pct": 59.7,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-09",
+        "coverage_pct": 43.1,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-15",
+        "coverage_pct": 56.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-28",
+        "coverage_pct": 52.1,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-29",
+        "coverage_pct": 62.5,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-01-30",
+        "coverage_pct": 66.7,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-01",
+        "coverage_pct": 59.7,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-19",
+        "coverage_pct": 31.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-20",
+        "coverage_pct": 54.2,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-21",
+        "coverage_pct": 55.6,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-22",
+        "coverage_pct": 31.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-23",
+        "coverage_pct": 36.1,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-25",
+        "coverage_pct": 46.5,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-02-27",
+        "coverage_pct": 68.8,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-03",
+        "coverage_pct": 54.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-04",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-05",
+        "coverage_pct": 41.7,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-07",
+        "coverage_pct": 60.4,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-09",
+        "coverage_pct": 54.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-14",
+        "coverage_pct": 67.4,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-15",
+        "coverage_pct": 68.1,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-24",
+        "coverage_pct": 48.6,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-25",
+        "coverage_pct": 55.6,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-03-27",
+        "coverage_pct": 62.5,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-04-12",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-04-13",
+        "coverage_pct": 56.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-05-05",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-05-06",
+        "coverage_pct": 59.7,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-06-21",
+        "coverage_pct": 5.6,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-06-22",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-09-29",
+        "coverage_pct": 61.1,
+        "reason": "frozen production values"
+      },
+      {
+        "date": "2025-09-30",
+        "coverage_pct": 63.2,
+        "reason": "frozen production values"
+      },
+      {
+        "date": "2025-10-07",
+        "coverage_pct": 29.9,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-10-08",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-10-09",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-10-10",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-10-11",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-10-12",
+        "coverage_pct": 0.0,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-10-13",
+        "coverage_pct": 5.6,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-11-07",
+        "coverage_pct": 40.3,
+        "reason": "frozen production values, irradiance missing"
+      },
+      {
+        "date": "2025-11-08",
+        "coverage_pct": 32.6,
+        "reason": "frozen production values, irradiance missing"
+      },
+      {
+        "date": "2025-11-25",
+        "coverage_pct": 60.4,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-12-20",
+        "coverage_pct": 48.6,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-12-26",
+        "coverage_pct": 67.4,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2025-12-31",
+        "coverage_pct": 67.4,
+        "reason": "irradiance missing"
+      },
+      {
+        "date": "2026-01-01",
+        "coverage_pct": 43.1,
+        "reason": "irradiance missing"
+      }
+    ],
+    "valid_days_with_zero_production": [],
+    "daily_kwh_per_kwp_valid_days": {
+      "count": 318.0,
+      "mean": 3.548,
+      "std": 0.934,
+      "min": 0.461,
+      "25%": 3.03,
+      "50%": 3.304,
+      "75%": 4.254,
+      "max": 5.582
+    }
+  },
+  "months": [
+    {
+      "month": "2025-01",
+      "days": 31,
+      "valid_days": 23,
+      "mean_daily_kwh_per_kwp_valid_days": 4.422
+    },
+    {
+      "month": "2025-02",
+      "days": 28,
+      "valid_days": 20,
+      "mean_daily_kwh_per_kwp_valid_days": 4.154
+    },
+    {
+      "month": "2025-03",
+      "days": 31,
+      "valid_days": 21,
+      "mean_daily_kwh_per_kwp_valid_days": 3.221
+    },
+    {
+      "month": "2025-04",
+      "days": 30,
+      "valid_days": 28,
+      "mean_daily_kwh_per_kwp_valid_days": 3.246
+    },
+    {
+      "month": "2025-05",
+      "days": 31,
+      "valid_days": 29,
+      "mean_daily_kwh_per_kwp_valid_days": 2.874
+    },
+    {
+      "month": "2025-06",
+      "days": 30,
+      "valid_days": 28,
+      "mean_daily_kwh_per_kwp_valid_days": 2.878
+    },
+    {
+      "month": "2025-07",
+      "days": 31,
+      "valid_days": 31,
+      "mean_daily_kwh_per_kwp_valid_days": 2.984
+    },
+    {
+      "month": "2025-08",
+      "days": 31,
+      "valid_days": 31,
+      "mean_daily_kwh_per_kwp_valid_days": 3.062
+    },
+    {
+      "month": "2025-09",
+      "days": 30,
+      "valid_days": 28,
+      "mean_daily_kwh_per_kwp_valid_days": 3.405
+    },
+    {
+      "month": "2025-10",
+      "days": 31,
+      "valid_days": 24,
+      "mean_daily_kwh_per_kwp_valid_days": 3.697
+    },
+    {
+      "month": "2025-11",
+      "days": 30,
+      "valid_days": 27,
+      "mean_daily_kwh_per_kwp_valid_days": 4.114
+    },
+    {
+      "month": "2025-12",
+      "days": 31,
+      "valid_days": 28,
+      "mean_daily_kwh_per_kwp_valid_days": 4.945
+    },
+    {
+      "month": "2026-01",
+      "days": 1,
+      "valid_days": 0,
+      "mean_daily_kwh_per_kwp_valid_days": null
+    }
+  ],
+  "settings": {
+    "interval_minutes": 5,
+    "error_code": 99999.9,
+    "irradiance_min_wm2": -20.0,
+    "irradiance_max_wm2": 1300.0,
+    "temperature_min_c": -30.0,
+    "temperature_max_c": 70.0,
+    "valid_day_start_hour": 6,
+    "valid_day_end_hour": 18,
+    "valid_day_min_coverage": 0.7,
+    "frozen_power_min_intervals": 12,
+    "frozen_power_min_kw": 1.0,
+    "frozen_power_tolerance_kw": 0.05,
+    "night_hours": [
+      21,
+      4
+    ],
+    "daylight_irradiance_min_wm2": 10.0,
+    "outage_irradiance_min_wm2": 200.0,
+    "outage_power_max_fraction": 0.02,
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "min_valid_days": 300,
+    "source_rated_capacity_kw": 1820.0
+  },
+  "outputs": {
+    "prepared": "yulara_2025_prepared.csv",
+    "baseline": "energy_baseline.json"
+  }
+}

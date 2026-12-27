@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* SolarGuard visual identity (spec §8): dark-navy sidebar, white cards with soft rounded corners,
+   blue primary action colour, yellow accent in the logo. Colours are taken from the reference screens. */
+@theme {
+  --font-sans: "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-navy-950: #0c1b33;
+  --color-navy-900: #13284a;
+  --color-navy-800: #1b3561;
+  --color-navy-700: #223f70;
+  --color-ink: #14284b;          /* page titles and strong text */
+  --color-page: #eef3fa;         /* app background */
+  --color-primary: #1a6cf0;      /* primary blue (active nav item, buttons) */
+  --color-primary-dark: #0d47a1; /* Login button */
+  --color-link: #1a5fd0;
+  --color-brand-blue: #13357d;   /* "Solar" in the Login logo */
+  --color-brand-green: #2e8b3a;  /* "Guard" in the Login logo */
+  --color-brand-yellow: #f6c21c; /* "Guard" in the sidebar logo */
+  --color-danger: #d93025;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide the browsers' own password-reveal / clear buttons: the Login form has its own eye toggle
+   (spec §9.1), and Edge would otherwise show a second eye icon. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* Session 14: subtle weather effects behind the Dashboard System Status card (decorative only; switched off for
+   users who ask the system for reduced motion). */
+.sg-weather-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sg-rain-drop {
+  position: absolute; top: -18px; width: 2px; height: 14px; border-radius: 1px;
+  background: rgba(31, 85, 150, 0.2); animation: sg-rain 1.7s linear infinite;
+}
+.sg-cloud-puff { position: absolute; border-radius: 9999px; background: rgba(255, 255, 255, 0.55); animation: sg-drift 9s ease-in-out infinite; }
+.sg-sun-glow {
+  position: absolute; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 196, 60, 0.45) 0%, rgba(255, 196, 60, 0) 70%);
+  animation: sg-glow 6s ease-in-out infinite;
+}
+@keyframes sg-rain { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(170px); opacity: 0; } }
+@keyframes sg-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes sg-glow { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) {
+  .sg-rain-drop, .sg-cloud-puff, .sg-sun-glow { animation: none; }
+  .sg-rain-drop { opacity: 0.6; top: 30%; }
+}

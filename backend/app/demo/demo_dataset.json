@@ -1,0 +1,93 @@
+{
+  "_about": "SolarGuard central Demo Dataset (spec 5.7, D13, D14). PRESENTATION DATA ONLY - not measured readings and not model output. Every record created from this file is stored with is_demo = true. It is read only by the backend (app/demo); UI code never reads it. It is used while config data_source = demo (until Session 10). Day offsets are relative to the anchor date: the local (Asia/Amman) date on which the demo data was first seeded. Dates after the anchor reuse the daily profile cyclically, so a given calendar date always has the same values.",
+  "version": 1,
+
+  "energy": {
+    "unit": "kWh per kWp",
+    "interval_minutes": 60,
+    "_interval_shape_about": "Fraction of a day's energy produced in the hour that ENDS at the given local hour (Asia/Amman). Fractions sum to 1. Hours not listed produce 0.",
+    "interval_shape_by_local_end_hour": {
+      "7": 0.005,
+      "8": 0.040,
+      "9": 0.080,
+      "10": 0.120,
+      "11": 0.145,
+      "12": 0.160,
+      "13": 0.155,
+      "14": 0.130,
+      "15": 0.095,
+      "16": 0.055,
+      "17": 0.015
+    },
+    "_daily_profile_about": "One entry per day offset from -30 to 0. Two days (-17 and -3) have a drop of at least 10% (Low band, D7); all other days stay below 10%. No day reaches the Medium band, which keeps the demo System Status Normal.",
+    "daily_profile": [
+      {"day_offset": -30, "expected_kwh_per_kwp": 4.10, "actual_kwh_per_kwp": 3.90},
+      {"day_offset": -29, "expected_kwh_per_kwp": 3.95, "actual_kwh_per_kwp": 3.78},
+      {"day_offset": -28, "expected_kwh_per_kwp": 4.22, "actual_kwh_per_kwp": 4.01},
+      {"day_offset": -27, "expected_kwh_per_kwp": 3.60, "actual_kwh_per_kwp": 3.44},
+      {"day_offset": -26, "expected_kwh_per_kwp": 4.30, "actual_kwh_per_kwp": 4.12},
+      {"day_offset": -25, "expected_kwh_per_kwp": 4.18, "actual_kwh_per_kwp": 3.95},
+      {"day_offset": -24, "expected_kwh_per_kwp": 3.85, "actual_kwh_per_kwp": 3.70},
+      {"day_offset": -23, "expected_kwh_per_kwp": 4.05, "actual_kwh_per_kwp": 3.83},
+      {"day_offset": -22, "expected_kwh_per_kwp": 4.25, "actual_kwh_per_kwp": 4.07},
+      {"day_offset": -21, "expected_kwh_per_kwp": 3.70, "actual_kwh_per_kwp": 3.50},
+      {"day_offset": -20, "expected_kwh_per_kwp": 4.12, "actual_kwh_per_kwp": 3.92},
+      {"day_offset": -19, "expected_kwh_per_kwp": 4.28, "actual_kwh_per_kwp": 4.06},
+      {"day_offset": -18, "expected_kwh_per_kwp": 3.98, "actual_kwh_per_kwp": 3.80},
+      {"day_offset": -17, "expected_kwh_per_kwp": 4.20, "actual_kwh_per_kwp": 3.61},
+      {"day_offset": -16, "expected_kwh_per_kwp": 4.08, "actual_kwh_per_kwp": 3.86},
+      {"day_offset": -15, "expected_kwh_per_kwp": 3.75, "actual_kwh_per_kwp": 3.58},
+      {"day_offset": -14, "expected_kwh_per_kwp": 4.15, "actual_kwh_per_kwp": 3.97},
+      {"day_offset": -13, "expected_kwh_per_kwp": 4.32, "actual_kwh_per_kwp": 4.10},
+      {"day_offset": -12, "expected_kwh_per_kwp": 4.02, "actual_kwh_per_kwp": 3.81},
+      {"day_offset": -11, "expected_kwh_per_kwp": 3.88, "actual_kwh_per_kwp": 3.70},
+      {"day_offset": -10, "expected_kwh_per_kwp": 4.10, "actual_kwh_per_kwp": 3.93},
+      {"day_offset": -9,  "expected_kwh_per_kwp": 4.24, "actual_kwh_per_kwp": 4.00},
+      {"day_offset": -8,  "expected_kwh_per_kwp": 3.92, "actual_kwh_per_kwp": 3.74},
+      {"day_offset": -7,  "expected_kwh_per_kwp": 4.06, "actual_kwh_per_kwp": 3.85},
+      {"day_offset": -6,  "expected_kwh_per_kwp": 4.18, "actual_kwh_per_kwp": 3.99},
+      {"day_offset": -5,  "expected_kwh_per_kwp": 3.80, "actual_kwh_per_kwp": 3.62},
+      {"day_offset": -4,  "expected_kwh_per_kwp": 4.14, "actual_kwh_per_kwp": 3.94},
+      {"day_offset": -3,  "expected_kwh_per_kwp": 4.00, "actual_kwh_per_kwp": 3.50},
+      {"day_offset": -2,  "expected_kwh_per_kwp": 4.20, "actual_kwh_per_kwp": 3.98},
+      {"day_offset": -1,  "expected_kwh_per_kwp": 4.10, "actual_kwh_per_kwp": 3.91},
+      {"day_offset": 0,   "expected_kwh_per_kwp": 4.05, "actual_kwh_per_kwp": 3.86}
+    ]
+  },
+
+  "_system_status_about": "Spec U1: in Phase 1 the Dashboard System Status comes from this dataset. The shared status functions replace it in Session 9.",
+  "system_status": "Normal",
+
+  "_energy_status_about": "Approved extension of U1 (Session 3, option A): the Energy Monitoring performance banner status for the last 7 closed days comes from this dataset in Phase 1. The shared energy_status function replaces it in Session 9. Consistent with daily_profile: no day reaches the Medium band, so any 7-day window is Normal.",
+  "energy_status_last_7_days": "Normal",
+  "_report_about": "Phase 1 Reports (Session 5, spec U1 handling): the anomaly cases and the System Status of the default Last 30 Days report come from this dataset; anomaly detection and the shared status functions replace them in Session 9. anomaly_cases lists every daily_profile day whose drop reaches the lowest D7 band (10%), with that band; the drop itself is computed from daily_profile. report_status_last_30_days = worst of the energy status (no Medium or High day = Normal) and the image status of the seeded inspections in the last 30 days (Bird Droppings at -9 and Dusty at -2 = Warning). Both are checked by the tests.",
+  "anomaly_cases": [
+    {"day_offset": -17, "band": "Low"},
+    {"day_offset": -3, "band": "Low"}
+  ],
+  "report_status_last_30_days": "Warning",
+
+  "_confidence_about": "Spec D14 / U3: fixed Phase 1 confidence per class (percent), used by the file-name classifier. 92% is the only value readable in the designs, so it is used for every class; the human may change any value here.",
+  "classifier_confidence_pct": {
+    "Clean": 92.0,
+    "Dusty": 92.0,
+    "Bird Droppings": 92.0,
+    "Physical Damage": 92.0,
+    "Electrical Fault": 92.0
+  },
+
+  "_inspections_about": "Demo inspection records. Every non-Clean inspection also creates its alert (D10) with the alert content of spec 5.6. Times are local (Asia/Amman).",
+  "inspections": [
+    {"day_offset": -20, "local_time": "10:15", "class": "Clean"},
+    {"day_offset": -12, "local_time": "11:40", "class": "Clean"},
+    {"day_offset": -9,  "local_time": "13:05", "class": "Bird Droppings"},
+    {"day_offset": -6,  "local_time": "09:50", "class": "Clean"},
+    {"day_offset": -2,  "local_time": "14:30", "class": "Dusty"},
+    {"day_offset": -1,  "local_time": "12:00", "class": "Clean"}
+  ],
+
+  "_energy_alerts_about": "Energy alerts for demo case days within alert_backfill_days (spec 5.6, A5). The drop in the alert text is computed from daily_profile; the priority must match the D7 band of that drop (checked by the tests). Older case days (such as -17) have no alert.",
+  "energy_alerts": [
+    {"day_offset": -3, "priority": "Low"}
+  ]
+}
